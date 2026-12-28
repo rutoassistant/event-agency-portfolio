@@ -1,6 +1,7 @@
 import Nav from "../components/Nav";
 import Reveal from "../components/Reveal";
 import Testimonials from "../components/Testimonials";
+import Photo, { Img } from "../components/Photo";
 
 const IMG = "/img";
 const heroImg = `${IMG}/hero.jpg`;
@@ -64,14 +65,6 @@ const FAQS = [
   ["Can you blend two cultures or faiths in one event?", "Yes. We plan multicultural and interfaith celebrations, customising the ceremonies to honour both sides beautifully."],
 ];
 
-function Photo({ src, alt, grad = "photo", className = "" }) {
-  return (
-    <div className={`photo ${grad} ${className}`} style={{ position: "relative" }}>
-      <img src={src} alt={alt} loading="lazy" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
-    </div>
-  );
-}
-
 export default function Home() {
   return (
     <main id="top">
@@ -80,7 +73,7 @@ export default function Home() {
       {/* HERO */}
       <section className="hero">
         <div className="hero__bg">
-          <img src={heroImg} alt="A celebration at dusk" style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
+          <Img src={heroImg} alt="A celebration at dusk" style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }} />
         </div>
         <div className="hero__tint" aria-hidden="true"></div>
         <div className="hero__inner">
