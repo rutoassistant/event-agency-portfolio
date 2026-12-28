@@ -1,0 +1,21 @@
+"use client";
+import { useEffect, useRef } from "react";
+
+export default function Reveal({ children, as: Tag = "div", className = "" }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("is-in")),
+      { threshold: 0.12 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <Tag ref={ref} className={`reveal ${className}`}>
+      {children}
+    </Tag>
+  );
+}
